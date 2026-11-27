@@ -73,7 +73,7 @@ object Routes {
     const val HOW_IT_WORKS = "how_it_works"
     const val HELP = "help"
     const val DONATION = "donation"
-    const val BOOKMARKS_NOTES = "bookmarks_notes"
+    const val SAVED = "saved"
     const val BIBLES = "bibles"
     const val APPEARANCE_SETTINGS = "appearance_settings"
     const val READING_SETTINGS = "reading_settings"
@@ -120,18 +120,18 @@ object Routes {
         return "payment_webview/$encoded"
     }
 
-    const val SCRIPTURE_OPENER = "scripture_opener?bibleAbbr={bibleAbbr}&bibleName={bibleName}"
+    const val scriptures = "scriptures?bibleAbbr={bibleAbbr}&bibleName={bibleName}"
 
     fun scriptureOpener(bibleAbbr: String, bibleName: String): String {
         val encodedName = URLEncoder.encode(bibleName, StandardCharsets.UTF_8.toString())
-        return "scripture_opener?bibleAbbr=$bibleAbbr&bibleName=$encodedName"
+        return "scriptures?bibleAbbr=$bibleAbbr&bibleName=$encodedName"
     }
 
-    const val SCRIPTURE_LISTS = "scripture_lists"
+    const val SCRIPTURES = "SCRIPTURES"
 
-    const val SCRIPTURE_LIST_DETAIL = "scripture_list_detail/{listId}"
+    const val SCRIPTURE_DETAIL = "SCRIPTURE_DETAIL/{listId}"
 
-    fun scriptureListDetail(listId: Long) = "scripture_list_detail/$listId"
+    fun Scripture(listId: Long) = "SCRIPTURE_DETAIL/$listId"
 
     fun decodeRedirectUrl(encoded: String): String =
         URLDecoder.decode(encoded, StandardCharsets.UTF_8.toString())

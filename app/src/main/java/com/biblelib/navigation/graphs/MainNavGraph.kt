@@ -13,8 +13,8 @@ import com.biblelib.core.ui.viewmodel.MainViewModel
 import com.biblelib.core.ui.utils.AdaptiveWindowInfo
 import com.biblelib.feature.bibles.view.screens.BiblesScreen
 import com.biblelib.feature.bibles.viewmodel.BiblesViewModel
-import com.biblelib.feature.bookmark_notes.view.BookmarkNotesScreen
-import com.biblelib.feature.bookmark_notes.viewmodel.BookmarkNotesViewModel
+import com.biblelib.feature.saved.view.SavedScreen
+import com.biblelib.feature.saved.viewmodel.SavedViewModel
 import com.biblelib.feature.casting.view.screen.CastingScreen
 import com.biblelib.feature.casting.viewmodel.CastingViewModel
 import com.biblelib.feature.history.view.HistoryScreen
@@ -121,9 +121,9 @@ fun NavGraphBuilder.mainGraph(
         )
     }
 
-    composable(Routes.BOOKMARKS_NOTES) {
-        val viewModel: BookmarkNotesViewModel = hiltViewModel()
-        BookmarkNotesScreen(
+    composable(Routes.SAVED) {
+        val viewModel: SavedViewModel = hiltViewModel()
+        SavedScreen(
             navController = navController,
             viewModel = viewModel,
             onExpand = onExpand,

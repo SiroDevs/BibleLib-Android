@@ -67,8 +67,8 @@ fun AppNavHost(
         Routes.SETTINGS, Routes.APPEARANCE_SETTINGS, Routes.READING_SETTINGS, Routes.DATA_SETTINGS,
     )
     val splitReaderRoute = currentRoute in setOf(
-        Routes.SEARCH, Routes.SCRIPTURE_OPENER, Routes.SCRIPTURE_LISTS, Routes.SCRIPTURE_LIST_DETAIL,
-        Routes.HISTORY, Routes.BOOKMARKS_NOTES,
+        Routes.SEARCH, Routes.scriptures, Routes.SCRIPTURES, Routes.SCRIPTURE_DETAIL,
+        Routes.HISTORY, Routes.SAVED,
     )
     val isExpanded = currentRoute != null && expandedRoute == currentRoute
     val showNavigationRail = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT &&

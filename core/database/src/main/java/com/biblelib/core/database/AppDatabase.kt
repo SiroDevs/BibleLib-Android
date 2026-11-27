@@ -8,7 +8,7 @@ import com.biblelib.core.database.daos.BookmarkDao
 import com.biblelib.core.database.daos.ChapterDao
 import com.biblelib.core.database.daos.NoteDao
 import com.biblelib.core.database.daos.ScriptureItemDao
-import com.biblelib.core.database.daos.ScriptureListDao
+import com.biblelib.core.database.daos.ScripturesDao
 import com.biblelib.core.database.daos.VerseDao
 import com.biblelib.core.database.daos.SearchDao
 import com.biblelib.core.database.daos.HistoryDao
@@ -18,7 +18,7 @@ import com.biblelib.core.database.entities.BookmarkEntity
 import com.biblelib.core.database.entities.ChapterEntity
 import com.biblelib.core.database.entities.NoteEntity
 import com.biblelib.core.database.entities.ScriptureItemEntity
-import com.biblelib.core.database.entities.ScriptureListEntity
+import com.biblelib.core.database.entities.ScripturesEntity
 import com.biblelib.core.database.entities.VerseEntity
 import com.biblelib.core.database.entities.HistoryEntity
 import com.biblelib.core.database.entities.SearchEntity
@@ -33,7 +33,7 @@ import com.biblelib.core.database.entities.SearchEntity
         SearchEntity::class,
         BookmarkEntity::class,
         NoteEntity::class,
-        ScriptureListEntity::class,
+        ScripturesEntity::class,
         ScriptureItemEntity::class,
     ],
     version = 4,
@@ -48,6 +48,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun searchesDao(): SearchDao
     abstract fun bookmarksDao(): BookmarkDao
     abstract fun notesDao(): NoteDao
-    abstract fun scriptureListsDao(): ScriptureListDao
+    abstract fun ScripturessDao(): ScripturesDao
     abstract fun scriptureItemsDao(): ScriptureItemDao
 }

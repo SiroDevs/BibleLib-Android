@@ -32,25 +32,25 @@ fun PrimaryNavigationRail(
         PrimaryDestination(Routes.reader(), Routes.READER, Icons.AutoMirrored.Filled.MenuBook, R.string.navigation_read),
         PrimaryDestination(Routes.SEARCH, Routes.SEARCH, Icons.Default.Search, R.string.navigation_search),
         PrimaryDestination(
-            Routes.SCRIPTURE_LISTS,
-            Routes.SCRIPTURE_LISTS,
+            Routes.SCRIPTURES,
+            Routes.SCRIPTURES,
             Icons.AutoMirrored.Filled.ListAlt,
-            R.string.navigation_scripture_lists,
+            R.string.navigation_scriptures,
         ),
         PrimaryDestination(Routes.HISTORY, Routes.HISTORY, Icons.Default.History, R.string.navigation_history),
         PrimaryDestination(
-            Routes.BOOKMARKS_NOTES,
-            Routes.BOOKMARKS_NOTES,
+            Routes.SAVED,
+            Routes.SAVED,
             Icons.Default.Bookmarks,
-            R.string.navigation_bookmarks,
+            R.string.navigation_saved,
         ),
         PrimaryDestination(Routes.SETTINGS, Routes.SETTINGS, Icons.Default.Settings, R.string.navigation_settings),
     )
     val activeRoute = when (currentDestination?.route) {
-        Routes.SEARCH, Routes.SCRIPTURE_OPENER -> Routes.SEARCH
-        Routes.SCRIPTURE_LISTS, Routes.SCRIPTURE_LIST_DETAIL -> Routes.SCRIPTURE_LISTS
+        Routes.SEARCH, Routes.scriptures -> Routes.SEARCH
+        Routes.SCRIPTURES, Routes.SCRIPTURE_DETAIL -> Routes.SCRIPTURES
         Routes.HISTORY -> Routes.HISTORY
-        Routes.BOOKMARKS_NOTES -> Routes.BOOKMARKS_NOTES
+        Routes.SAVED -> Routes.SAVED
         Routes.SETTINGS, Routes.APPEARANCE_SETTINGS, Routes.READING_SETTINGS,
         Routes.DATA_SETTINGS, Routes.BIBLES, Routes.DONATION, Routes.HELP,
         Routes.HOW_IT_WORKS -> Routes.SETTINGS
