@@ -11,6 +11,7 @@ import com.biblelib.core.data.repos.PrefsRepo
 import com.biblelib.core.data.repos.ThemeRepo
 import com.biblelib.core.ui.viewmodel.MainViewModel
 import com.biblelib.core.ui.utils.AdaptiveWindowInfo
+import com.biblelib.navigation.ReaderNavigationFrame
 import com.biblelib.feature.bibles.view.screens.BiblesScreen
 import com.biblelib.feature.bibles.viewmodel.BiblesViewModel
 import com.biblelib.feature.saved.view.SavedScreen
@@ -33,6 +34,7 @@ fun NavGraphBuilder.mainGraph(
     prefsRepo: PrefsRepo,
     mainViewModel: MainViewModel,
     adaptiveWindowInfo: AdaptiveWindowInfo,
+    showReaderNavigationRail: Boolean,
     onExpand: (() -> Unit)?,
     isAdaptiveLayout: Boolean,
     onOpenInReader: ((String, String, String, String, String) -> Unit)?,
@@ -64,19 +66,24 @@ fun NavGraphBuilder.mainGraph(
         val verseId = Routes.decode(backStackEntry.arguments?.getString("verseId") ?: "")
         val searchQuery = Routes.decode(backStackEntry.arguments?.getString("searchQuery") ?: "")
         val viewModel: ReaderViewModel = hiltViewModel()
-        ReaderScreen(
+        ReaderNavigationFrame(
             navController = navController,
-            viewModel = viewModel,
-            initialBible = bibleName,
-            initialBibleAbbr = bibleAbbr,
-            initialBookId = bookId,
-            initialChapterId = chapterId,
-            initialVerseId = verseId,
-            initialSearchQry = searchQuery,
-            themeRepo = themeRepo,
-            prefsRepo = prefsRepo,
-            adaptiveWindowInfo = adaptiveWindowInfo,
-        )
+            showNavigationRail = showReaderNavigationRail,
+        ) {
+            ReaderScreen(
+                navController = navController,
+                viewModel = viewModel,
+                initialBible = bibleName,
+                initialBibleAbbr = bibleAbbr,
+                initialBookId = bookId,
+                initialChapterId = chapterId,
+                initialVerseId = verseId,
+                initialSearchQry = searchQuery,
+                themeRepo = themeRepo,
+                prefsRepo = prefsRepo,
+                adaptiveWindowInfo = adaptiveWindowInfo,
+            )
+        }
     }
 
     composable(

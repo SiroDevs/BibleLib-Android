@@ -71,8 +71,11 @@ fun AppNavHost(
         Routes.HISTORY, Routes.SAVED,
     )
     val isExpanded = currentRoute != null && expandedRoute == currentRoute
+    val showReaderNavigationRail = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT &&
+            (currentRoute == Routes.READER || splitReaderRoute) && !isExpanded
     val showNavigationRail = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT &&
-            currentDestination?.route != Routes.SELECTION && !isSettingsRoute && !isExpanded
+            currentDestination?.route != Routes.SELECTION && !isSettingsRoute && !isExpanded &&
+            !showReaderNavigationRail
     val showReaderPane = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT &&
             splitReaderRoute && !isExpanded
     val splitReaderViewModel: ReaderViewModel? = if (showReaderPane) {
@@ -87,6 +90,7 @@ fun AppNavHost(
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val railWidth = if (showNavigationRail) 80.dp else 0.dp
+        val embeddedRailWidth = if (showReaderPane && showReaderNavigationRail) 80.dp else 0.dp
         val paneGap = when {
             !showReaderPane -> 0.dp
             adaptiveWindowInfo.hasVerticalSeparatingHinge -> adaptiveWindowInfo.verticalHingeGutter
@@ -95,6 +99,8 @@ fun AppNavHost(
         val availablePaneWidth = (maxWidth - railWidth - paneGap).coerceAtLeast(1.dp)
         val leftPaneWidth = if (adaptiveWindowInfo.hasVerticalSeparatingHinge) {
             (maxWidth / 2 - railWidth - paneGap / 2).coerceIn(1.dp, availablePaneWidth - 1.dp)
+        } else if (showReaderPane && embeddedRailWidth > 0.dp) {
+            ((availablePaneWidth + embeddedRailWidth) / 2).coerceIn(1.dp, availablePaneWidth - 1.dp)
         } else availablePaneWidth / 2
         val leftPaneWeight = leftPaneWidth / availablePaneWidth
 
@@ -133,6 +139,7 @@ fun AppNavHost(
                     prefsRepo = prefsRepo,
                     mainViewModel = mainViewModel,
                     adaptiveWindowInfo = adaptiveWindowInfo,
+                    showReaderNavigationRail = showReaderNavigationRail,
                     onExpand = onExpandCurrentScreen.takeIf { showReaderPane },
                     isAdaptiveLayout = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT,
                     onOpenInReader = onOpenInReader,

@@ -1,7 +1,6 @@
 package com.biblelib.navigation
 
 import androidx.compose.runtime.Composable
-import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -34,7 +33,11 @@ fun AdaptiveReaderPane(
         horizontalHingeClearance = 0.dp,
     )
 
-    Box(modifier) {
+    ReaderNavigationFrame(
+        navController = navController,
+        showNavigationRail = true,
+        modifier = modifier,
+    ) {
         ReaderScreen(
             navController = navController,
             viewModel = viewModel,
