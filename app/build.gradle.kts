@@ -38,6 +38,16 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("play") {
+            dimension = "distribution"
+        }
+        create("huawei") {
+            dimension = "distribution"
+        }
+    }
+
     signingConfigs {
         create("release") {
             keyAlias = keystoreProperties["KEY_ALIAS"] as String
