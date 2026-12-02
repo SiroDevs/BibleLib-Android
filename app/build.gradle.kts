@@ -75,6 +75,14 @@ android {
         buildConfig = true
     }
 
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += listOf(
+            "en", "es", "b+zh+Hans", "ar", "pt", "fr", "de", "ja", "ko", "hi",
+            "in", "ru", "it", "tr", "vi",
+        )
+    }
+
     lint {
         disable += "NullSafeMutableLiveData"
     }
@@ -120,6 +128,7 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.appcompat)
 
     // Hilt
     implementation(libs.hilt.android)

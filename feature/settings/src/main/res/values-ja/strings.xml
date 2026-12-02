@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_title">BibleLib：複数聖書リーダー</string>
+    <string name="settings_more">その他</string>
+    <string name="settings_reset_app_data">アプリのデータをリセット</string>
+    <string name="settings_preferences_group">設定</string>
+    <string name="settings_appearance">外観</string>
+    <string name="settings_appearance_summary">テーマ、リーダーの背景</string>
+    <string name="settings_reading">読書</string>
+    <string name="settings_reading_summary">フォント、サイズ</string>
+    <string name="settings_language">言語</string>
+    <string name="settings_language_summary">アプリの言語を選択</string>
+    <string name="settings_language_title">言語</string>
+    <string name="settings_language_group">アプリの言語</string>
+    <string name="settings_bibles_group">聖書</string>
+    <string name="settings_manage_bibles">聖書を管理</string>
+    <string name="settings_manage_bibles_summary">メインとサブの聖書</string>
+    <string name="settings_support_group">サポート</string>
+    <string name="settings_donate">BibleLib に寄付</string>
+    <string name="settings_donate_summary">BibleLib はあなたの支援に感謝します</string>
+    <string name="settings_help">ヘルプとサポート</string>
+    <string name="settings_help_summary">苦情またはお褒めの言葉を送信</string>
+    <string name="settings_user_manual_group">ユーザーマニュアル</string>
+    <string name="settings_how_it_works">使い方</string>
+    <string name="settings_how_it_works_summary">BibleLib の機能を見る</string>
+    <string name="settings_also_by">Siro Devs のその他のアプリ</string>
+</resources>

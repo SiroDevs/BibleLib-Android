@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_title">BibleLib: Pembaca Multi-Alkitab</string>
+    <string name="settings_more">Lainnya</string>
+    <string name="settings_reset_app_data">Setel ulang data aplikasi</string>
+    <string name="settings_preferences_group">Preferensi</string>
+    <string name="settings_appearance">Tampilan</string>
+    <string name="settings_appearance_summary">Tema, latar pembaca</string>
+    <string name="settings_reading">Membaca</string>
+    <string name="settings_reading_summary">Font, ukuran</string>
+    <string name="settings_language">Bahasa</string>
+    <string name="settings_language_summary">Pilih bahasa aplikasi</string>
+    <string name="settings_language_title">Bahasa</string>
+    <string name="settings_language_group">Bahasa aplikasi</string>
+    <string name="settings_bibles_group">ALKITAB</string>
+    <string name="settings_manage_bibles">Kelola Alkitab</string>
+    <string name="settings_manage_bibles_summary">Alkitab utama dan sekunder</string>
+    <string name="settings_support_group">BAGIAN DUKUNGAN</string>
+    <string name="settings_donate">Donasi untuk BibleLib</string>
+    <string name="settings_donate_summary">BibleLib menghargai dukungan Anda</string>
+    <string name="settings_help">Bantuan dan dukungan</string>
+    <string name="settings_help_summary">Kirim keluhan atau pujian</string>
+    <string name="settings_user_manual_group">PANDUAN PENGGUNA</string>
+    <string name="settings_how_it_works">Cara kerjanya</string>
+    <string name="settings_how_it_works_summary">Pelajari fitur BibleLib</string>
+    <string name="settings_also_by">Juga dari Siro Devs</string>
+</resources>

@@ -7,6 +7,10 @@
     <string name="settings_appearance_summary">Theme, reader background</string>
     <string name="settings_reading">Reading</string>
     <string name="settings_reading_summary">Font, size</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_summary">Choose the app language</string>
+    <string name="settings_language_title">Language</string>
+    <string name="settings_language_group">App language</string>
     <string name="settings_bibles_group">BIBLES</string>
     <string name="settings_manage_bibles">Manage Bibles</string>
     <string name="settings_manage_bibles_summary">Primary and Secondary Bibles</string>

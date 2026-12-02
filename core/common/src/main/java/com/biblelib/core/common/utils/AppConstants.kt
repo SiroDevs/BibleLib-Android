@@ -60,6 +60,7 @@ object PrefConstants {
     const val LAST_VERSE_ID = "lastVerseId"
     const val READER_FONT_FAMILY = "readerFontFamily"
     const val READER_BACKGROUND = "readerBackground"
+    const val HAS_INITIALIZED_LANGUAGE = "hasInitializedLanguage"
 }
 
 object Routes {
@@ -78,6 +79,7 @@ object Routes {
     const val APPEARANCE_SETTINGS = "appearance_settings"
     const val READING_SETTINGS = "reading_settings"
     const val DATA_SETTINGS = "data_settings"
+    const val LANGUAGE_SETTINGS = "language_settings"
     const val CASTING = "casting"
 
     fun reader(

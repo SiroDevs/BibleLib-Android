@@ -44,6 +44,10 @@ class PrefsRepo @Inject constructor(
         get() = prefs.getBoolean(PrefConstants.HAS_SEEN_BIBLES_MANAGEMENT_TIP, false)
         set(v) = prefs.edit { putBoolean(PrefConstants.HAS_SEEN_BIBLES_MANAGEMENT_TIP, v) }
 
+    var hasInitializedLanguage: Boolean
+        get() = prefs.getBoolean(PrefConstants.HAS_INITIALIZED_LANGUAGE, false)
+        set(value) = prefs.edit { putBoolean(PrefConstants.HAS_INITIALIZED_LANGUAGE, value) }
+
     var lastBible: String
         get() = prefs.getString(PrefConstants.LAST_BIBLE, "") ?: ""
         set(v) = prefs.edit { putString(PrefConstants.LAST_BIBLE, v) }

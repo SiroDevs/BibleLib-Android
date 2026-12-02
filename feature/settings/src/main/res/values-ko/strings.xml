@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_title">BibleLib: 다중 성경 리더</string>
+    <string name="settings_more">더보기</string>
+    <string name="settings_reset_app_data">앱 데이터 재설정</string>
+    <string name="settings_preferences_group">환경설정</string>
+    <string name="settings_appearance">모양</string>
+    <string name="settings_appearance_summary">테마, 리더 배경</string>
+    <string name="settings_reading">읽기</string>
+    <string name="settings_reading_summary">글꼴, 크기</string>
+    <string name="settings_language">언어</string>
+    <string name="settings_language_summary">앱 언어 선택</string>
+    <string name="settings_language_title">언어</string>
+    <string name="settings_language_group">앱 언어</string>
+    <string name="settings_bibles_group">성경</string>
+    <string name="settings_manage_bibles">성경 관리</string>
+    <string name="settings_manage_bibles_summary">기본 및 보조 성경</string>
+    <string name="settings_support_group">지원</string>
+    <string name="settings_donate">BibleLib에 기부하기</string>
+    <string name="settings_donate_summary">BibleLib는 여러분의 후원에 감사드립니다</string>
+    <string name="settings_help">도움말 및 지원</string>
+    <string name="settings_help_summary">불만이나 칭찬 보내기</string>
+    <string name="settings_user_manual_group">사용 설명서</string>
+    <string name="settings_how_it_works">사용 방법</string>
+    <string name="settings_how_it_works_summary">BibleLib의 기능 알아보기</string>
+    <string name="settings_also_by">Siro Devs의 다른 앱</string>
+</resources>

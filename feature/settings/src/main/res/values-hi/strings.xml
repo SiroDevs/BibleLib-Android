@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_title">BibleLib: बहु-बाइबल रीडर</string>
+    <string name="settings_more">और</string>
+    <string name="settings_reset_app_data">ऐप डेटा रीसेट करें</string>
+    <string name="settings_preferences_group">प्राथमिकताएँ</string>
+    <string name="settings_appearance">रूप</string>
+    <string name="settings_appearance_summary">थीम, रीडर पृष्ठभूमि</string>
+    <string name="settings_reading">पढ़ना</string>
+    <string name="settings_reading_summary">फ़ॉन्ट, आकार</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_language_summary">ऐप की भाषा चुनें</string>
+    <string name="settings_language_title">भाषा</string>
+    <string name="settings_language_group">ऐप की भाषा</string>
+    <string name="settings_bibles_group">बाइबल</string>
+    <string name="settings_manage_bibles">बाइबल प्रबंधित करें</string>
+    <string name="settings_manage_bibles_summary">मुख्य और द्वितीयक बाइबल</string>
+    <string name="settings_support_group">सहायता अनुभाग</string>
+    <string name="settings_donate">BibleLib को दान दें</string>
+    <string name="settings_donate_summary">BibleLib आपके सहयोग की सराहना करता है</string>
+    <string name="settings_help">सहायता और समर्थन</string>
+    <string name="settings_help_summary">शिकायत या प्रशंसा भेजें</string>
+    <string name="settings_user_manual_group">उपयोगकर्ता पुस्तिका</string>
+    <string name="settings_how_it_works">यह कैसे काम करता है</string>
+    <string name="settings_how_it_works_summary">BibleLib की सुविधाओं के बारे में जानें</string>
+    <string name="settings_also_by">Siro Devs के अन्य ऐप</string>
+</resources>

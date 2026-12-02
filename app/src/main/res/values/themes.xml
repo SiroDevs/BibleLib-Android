@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="NightAdjusted.Theme.BibleLib" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="NightAdjusted.Theme.BibleLib" parent="Theme.AppCompat.Light.NoActionBar" />
 
     <style name="Theme.BibleLib" parent="NightAdjusted.Theme.BibleLib">
         <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
