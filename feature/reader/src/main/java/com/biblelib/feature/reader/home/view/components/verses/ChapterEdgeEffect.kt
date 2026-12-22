@@ -1,5 +1,9 @@
 package com.biblelib.feature.reader.home.view.components.verses
 
+import androidx.compose.runtime.remember
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -15,10 +19,8 @@ fun ChapterEdgeEffect(
     enabled: Boolean,
     listState: LazyListState,
     chapterId: String?,
-    onReached: (ChapterEdge) -> Unit,
     onLeft: (ChapterEdge) -> Unit,
 ) {
-    val currentOnReached by rememberUpdatedState(onReached)
     val currentOnLeft by rememberUpdatedState(onLeft)
 
     LaunchedEffect(listState, enabled, chapterId) {
@@ -26,8 +28,35 @@ fun ChapterEdgeEffect(
         snapshotFlow { listState.isAtEdge(edge) }
             .distinctUntilChanged()
             .collect { atEdge ->
-                if (atEdge) currentOnReached(edge) else currentOnLeft(edge)
+                // Being at an edge isn't enough to prompt: a jump to a verse can land there.
+                if (!atEdge) currentOnLeft(edge)
             }
+    }
+}
+
+/**
+ * Reports an edge only while the reader's own drag or fling is pushing into it.
+ * Programmatic jumps (scrollToItem) never pass through nested scrolling.
+ */
+@Composable
+fun rememberUserEdgeScroll(
+    listState: LazyListState,
+    onReached: (ChapterEdge) -> Unit,
+): NestedScrollConnection {
+    val currentOnReached by rememberUpdatedState(onReached)
+    return remember(listState) {
+        object : NestedScrollConnection {
+            override fun onPostScroll(
+                consumed: Offset,
+                available: Offset,
+                source: NestedScrollSource,
+            ): Offset {
+                val delta = consumed.y + available.y
+                if (delta > 0f && !listState.canScrollBackward) currentOnReached(ChapterEdge.START)
+                if (delta < 0f && !listState.canScrollForward) currentOnReached(ChapterEdge.END)
+                return Offset.Zero
+            }
+        }
     }
 }
 

@@ -43,6 +43,8 @@ class ChapterEdgePrompt internal constructor(
         private set
 
     fun show(edge: ChapterEdge, chapterLabel: String) {
+        // A drag reports the edge many times; ask once until the reader moves away again.
+        if (edge in hiddenEdges || (promptEdge == edge && promptJob?.isActive == true)) return
         promptJob?.cancel()
         promptEdge = edge
         promptJob = scope.launch {

@@ -87,6 +87,11 @@ fun ReaderScreen(
         chapterId = state.activeChapter?.id,
         onAccept = viewModel::navigateChapter,
     )
+    LaunchedEffect(autoScroll.endReachedCount) {
+        if (autoScroll.endReachedCount > 0 && hasNextChapter) {
+            chapterEdgePrompt.show(ChapterEdge.END, nextChapterLabel)
+        }
+    }
     val showPrevTransition = hasPrevChapter && ChapterEdge.START !in chapterEdgePrompt.hiddenEdges
     val itemIndexOffset = if (showPrevTransition) 1 else 0
     val canShowPersistentBookPane =

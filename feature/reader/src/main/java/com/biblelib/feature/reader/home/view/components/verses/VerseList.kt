@@ -1,5 +1,6 @@
 package com.biblelib.feature.reader.home.view.components.verses
 
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
@@ -39,8 +40,11 @@ fun VerseList(
     parallelTextGutter: Dp = 24.dp,
     modifier: Modifier = Modifier,
 ) {
-    val onEdgeReached: (ChapterEdge) -> Unit = { edge ->
-        edgePrompt.show(edge, if (edge == ChapterEdge.START) prevChapterLabel else nextChapterLabel)
+    val userEdgeScroll = rememberUserEdgeScroll(listState) { edge ->
+        val hasNeighbour = if (edge == ChapterEdge.START) hasPrevChapter else hasNextChapter
+        if (hasNeighbour) {
+            edgePrompt.show(edge, if (edge == ChapterEdge.START) prevChapterLabel else nextChapterLabel)
+        }
     }
 
     val hasParallel = state.parallelVerses.isNotEmpty()
@@ -63,7 +67,6 @@ fun VerseList(
         enabled = hasPrevChapter,
         listState = listState,
         chapterId = state.activeChapter?.id,
-        onReached = onEdgeReached,
         onLeft = edgePrompt::hide,
     )
     ChapterEdgeEffect(
@@ -71,12 +74,11 @@ fun VerseList(
         enabled = hasNextChapter,
         listState = listState,
         chapterId = state.activeChapter?.id,
-        onReached = onEdgeReached,
         onLeft = edgePrompt::hide,
     )
 
     LazyColumn(
-        modifier = modifier,
+        modifier = modifier.nestedScroll(userEdgeScroll),
         state = listState,
         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),
