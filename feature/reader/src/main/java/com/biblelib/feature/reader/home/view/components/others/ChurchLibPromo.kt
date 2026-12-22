@@ -23,8 +23,8 @@ import com.biblelib.core.ui.R as UiR
 import kotlinx.coroutines.delay
 
 /**
- * One-time ChurchLib advert: due 1 hour after install, "Remind me later" pushes it 3 hours
- * out, "Learn More" opens the site and retires it for good. [enabled] lets the caller hold
+ * One-time ChurchLib advert: due 1 hour after install, "Remind me later" pushes it a week
+ * out. "Learn More" (which opens the site) and "Don't remind me again" retire it for good. [enabled] lets the caller hold
  * it back while something else owns the screen; [onVisibleChange] lets other prompts yield.
  */
 @Composable
@@ -74,6 +74,10 @@ fun ChurchLibPromo(
             }) { Text("Learn More") }
         },
         dismissButton = {
+            TextButton(onClick = {
+                prefsRepo.markChurchLibPromoSeen()
+                show = false
+            }) { Text("Don't remind me again") }
             TextButton(onClick = {
                 prefsRepo.remindChurchLibPromoLater()
                 show = false

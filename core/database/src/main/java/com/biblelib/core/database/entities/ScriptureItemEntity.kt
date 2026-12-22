@@ -4,7 +4,7 @@ import androidx.room.Entity
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
-/** A single book/chapter/verse reference that belongs to a [ScripturesEntity]. */
+/** A single book/chapter/verse reference that belongs to a [ScriptureListEntity]. */
 @Entity(
     tableName = "scripture_items",
     indices = [Index("listId")],

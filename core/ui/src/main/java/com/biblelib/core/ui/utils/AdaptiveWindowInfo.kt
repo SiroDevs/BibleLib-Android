@@ -1,5 +1,6 @@
 package com.biblelib.core.ui.utils
 
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.material3.adaptive.currentWindowDpSize
 import androidx.compose.material3.adaptive.separatingHorizontalHingeBounds
@@ -61,6 +62,7 @@ private fun resolveAdaptiveWidthClass(windowSizeClass: WindowSizeClass): Adaptiv
     }
 }
 
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 // Reads current window size and separating hinge information.
 fun rememberAdaptiveWindowInfo(): AdaptiveWindowInfo {

@@ -19,7 +19,7 @@ object CrossPromo {
     const val CHURCHLIB_URL = "https://churchlib.sirodevs.com"
 
     const val PROMO_FIRST_DELAY_MS = 60 * 60 * 1000L
-    const val PROMO_REMIND_DELAY_MS = 3 * 60 * 60 * 1000L
+    const val PROMO_REMIND_DELAY_MS = 7 * 24 * 60 * 60 * 1000L
 }
 
 object PayConstants {
