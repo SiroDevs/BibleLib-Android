@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_title">BibleLib: Читатель нескольких Библий</string>
+    <string name="settings_more">Ещё</string>
+    <string name="settings_reset_app_data">Сбросить данные приложения</string>
+    <string name="settings_preferences_group">Настройки</string>
+    <string name="settings_appearance">Внешний вид</string>
+    <string name="settings_appearance_summary">Тема, фон читалки</string>
+    <string name="settings_reading">Чтение</string>
+    <string name="settings_reading_summary">Шрифт, размер</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_summary">Выберите язык приложения</string>
+    <string name="settings_language_title">Язык</string>
+    <string name="settings_language_group">Язык приложения</string>
+    <string name="settings_bibles_group">БИБЛИИ</string>
+    <string name="settings_manage_bibles">Управление Библиями</string>
+    <string name="settings_manage_bibles_summary">Основная и дополнительные Библии</string>
+    <string name="settings_support_group">ПОДДЕРЖКА</string>
+    <string name="settings_donate">Поддержать BibleLib</string>
+    <string name="settings_donate_summary">BibleLib ценит вашу поддержку</string>
+    <string name="settings_help">Помощь и поддержка</string>
+    <string name="settings_help_summary">Отправьте жалобу или благодарность</string>
+    <string name="settings_user_manual_group">РУКОВОДСТВО ПОЛЬЗОВАТЕЛЯ</string>
+    <string name="settings_how_it_works">Как это работает</string>
+    <string name="settings_how_it_works_summary">Узнайте о возможностях BibleLib</string>
+    <string name="settings_also_by">Также от Siro Devs</string>
+</resources>

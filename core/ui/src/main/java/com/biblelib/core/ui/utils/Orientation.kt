@@ -1,10 +1,12 @@
 package com.biblelib.core.ui.utils
 
-import android.content.res.Configuration
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.currentWindowDpSize
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalConfiguration
 
-// True while the device is in landscape orientation
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
-fun isLandscape(): Boolean =
-    LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+fun isLandscape(): Boolean {
+    val windowSizeDp = currentWindowDpSize()
+    return windowSizeDp.width > windowSizeDp.height
+}

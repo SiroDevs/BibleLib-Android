@@ -14,6 +14,12 @@ interface BookmarkDao {
     @Query("SELECT * FROM bookmarks ORDER BY createdAt DESC")
     suspend fun getAll(): List<BookmarkEntity>
 
+    @Query("SELECT COUNT(*) FROM bookmarks WHERE bibleAbbr = :abbr AND colorHex IS NULL")
+    suspend fun countBookmarks(abbr: String): Int
+
+    @Query("SELECT COUNT(*) FROM bookmarks WHERE bibleAbbr = :abbr AND colorHex IS NOT NULL")
+    suspend fun countHighlights(abbr: String): Int
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertAll(records: List<BookmarkEntity>)
 

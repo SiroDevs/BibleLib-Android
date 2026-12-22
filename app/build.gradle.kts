@@ -29,13 +29,23 @@ android {
 
     defaultConfig {
         applicationId = "com.biblelib"
-        versionCode = 33
-        versionName = "1.0.33"
+        versionCode = 34
+        versionName = "1.0.34"
         minSdk = 26
         targetSdk = 37
 
         multiDexEnabled = true
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("play") {
+            dimension = "distribution"
+        }
+        create("huawei") {
+            dimension = "distribution"
+        }
     }
 
     signingConfigs {
@@ -75,6 +85,14 @@ android {
         buildConfig = true
     }
 
+    androidResources {
+        generateLocaleConfig = true
+        localeFilters += listOf(
+            "en", "es", "b+zh+Hans", "ar", "pt", "fr", "de", "ja", "ko", "hi",
+            "in", "ru", "it", "tr", "vi",
+        )
+    }
+
     lint {
         disable += "NullSafeMutableLiveData"
     }
@@ -103,9 +121,9 @@ dependencies {
     implementation(project(":feature:casting"))
     implementation(project(":feature:how_it_works"))
     implementation(project(":feature:reader"))
-    implementation(project(":feature:bookmark_notes"))
+    implementation(project(":feature:saved"))
     implementation(project(":feature:search"))
-    implementation(project(":feature:scripture_opener"))
+    implementation(project(":feature:scriptures"))
     implementation(project(":feature:history"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:bibles"))
@@ -120,6 +138,7 @@ dependencies {
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.appcompat)
 
     // Hilt
     implementation(libs.hilt.android)

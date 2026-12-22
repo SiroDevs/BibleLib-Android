@@ -31,7 +31,7 @@ import kotlin.time.Duration.Companion.seconds
 
 data class ReviewPromptConfig(
     val initialDelay: Duration = 2.days,
-    val reminderDelay: Duration = 2.days,
+    val reminderDelay: Duration = 7.days,
     val showAfter: Duration = 3.seconds,
     val prefsName: String = "review_prompt_prefs",
 )
@@ -149,7 +149,13 @@ fun ReviewPromptHost(
                     else scope.launch { manager.launchReview(activity) }
                 }) { Text("Review Now") }
             },
-            dismissButton = { TextButton(onClick = ::later) { Text("Later") } },
+            dismissButton = {
+                TextButton(onClick = {
+                    manager.markHandled()
+                    step = ReviewStep.None
+                }) { Text("Don't remind me again") }
+                TextButton(onClick = ::later) { Text("Later") }
+            },
         )
     }
 }

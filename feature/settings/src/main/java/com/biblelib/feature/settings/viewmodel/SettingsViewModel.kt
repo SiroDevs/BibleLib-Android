@@ -3,7 +3,9 @@ package com.biblelib.feature.settings.viewmodel
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.biblelib.core.common.entity.AppLanguage
 import com.biblelib.core.data.repos.AnnotationRepo
+import com.biblelib.core.data.repos.AppLanguageManager
 import com.biblelib.core.data.repos.BibleRepo
 import com.biblelib.core.data.repos.PrefsRepo
 import com.biblelib.core.data.repos.TrackingRepo
@@ -22,6 +24,7 @@ enum class ClearTarget { BOOKMARKS, NOTES, HISTORY, SEARCHES, ALL_DATA }
 @HiltViewModel
 class SettingsViewModel @Inject constructor(
     private val prefsRepo: PrefsRepo,
+    private val appLanguageManager: AppLanguageManager,
     private val bibleRepo: BibleRepo,
     private val annotationRepo: AnnotationRepo,
     private val trackingRepo: TrackingRepo,
@@ -36,6 +39,9 @@ class SettingsViewModel @Inject constructor(
 
     private val _readerBackgroundId = MutableStateFlow(prefsRepo.readerBackground)
     val readerBackgroundId: StateFlow<String> = _readerBackgroundId.asStateFlow()
+
+    private val _appLanguage = MutableStateFlow(appLanguageManager.currentLanguage)
+    val appLanguage: StateFlow<AppLanguage> = _appLanguage.asStateFlow()
 
     private val _pendingClear = MutableStateFlow<ClearTarget?>(null)
     val pendingClear: StateFlow<ClearTarget?> = _pendingClear.asStateFlow()
@@ -53,6 +59,11 @@ class SettingsViewModel @Inject constructor(
     fun setReaderBackground(id: String) {
         prefsRepo.readerBackground = id
         _readerBackgroundId.value = id
+    }
+
+    fun setAppLanguage(language: AppLanguage) {
+        _appLanguage.value = language
+        appLanguageManager.setLanguage(language)
     }
 
     // ───────────────────────── Data / Danger zone ─────────────────────────

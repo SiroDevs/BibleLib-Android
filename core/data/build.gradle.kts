@@ -34,6 +34,7 @@ dependencies {
 
     api(libs.androidx.compose.material)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.appcompat)
 
     implementation(libs.androidx.work.runtime)
     implementation(libs.androidx.hilt.work)

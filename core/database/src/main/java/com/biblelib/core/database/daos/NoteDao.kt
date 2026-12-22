@@ -17,6 +17,9 @@ interface NoteDao {
     @Query("SELECT * FROM notes ORDER BY updatedAt DESC")
     suspend fun getAll(): List<NoteEntity>
 
+    @Query("SELECT COUNT(*) FROM notes WHERE bibleAbbr = :abbr")
+    suspend fun countForBible(abbr: String): Int
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsert(note: NoteEntity)
 

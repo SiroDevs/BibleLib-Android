@@ -11,6 +11,9 @@ interface VerseDao {
     @Query("SELECT * FROM verses WHERE bibleAbbr = :abbr AND chapterId = :chapterId LIMIT 1")
     suspend fun getChapter(abbr: String, chapterId: String): VerseEntity?
 
+    @Query("SELECT * FROM verses WHERE bibleAbbr = :abbr AND bookId = :bookId")
+    suspend fun getByBook(abbr: String, bookId: String): List<VerseEntity>
+
     @Query("SELECT chapterId FROM verses WHERE bibleAbbr = :abbr")
     suspend fun getCachedChapterIds(abbr: String): List<String>
 

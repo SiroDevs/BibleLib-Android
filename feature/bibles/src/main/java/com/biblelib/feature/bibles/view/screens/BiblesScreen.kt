@@ -77,6 +77,9 @@ fun BiblesScreen(
             onRemoveSecondary = viewModel::toggleSecondaryBible,
             onAddToSecondary = viewModel::toggleSecondaryBible,
             onRequestDelete = viewModel::requestDelete,
+            onOpenBible = { navController.navigate(Routes.bibleDashboard(it)) },
+            onResumeDownload = viewModel::retryDownload,
+            onRestartDownload = viewModel::restartDownload,
         )
     }
 

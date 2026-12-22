@@ -1,6 +1,11 @@
 package com.biblelib.core.data.repos
 
 import android.util.Log
+import com.biblelib.core.data.health.BibleHealth
+import com.biblelib.core.data.health.BibleHealthCalculator
+import com.biblelib.core.data.health.BibleHealthStore
+import com.biblelib.core.data.health.BookInput
+import com.biblelib.core.data.health.ChapterInput
 import com.biblelib.core.common.entity.VerseDisplay
 import com.biblelib.core.database.daos.BibleDao
 import com.biblelib.core.database.daos.BookDao
@@ -14,9 +19,11 @@ import com.biblelib.core.network.dtos.BibleInfoDto
 import com.biblelib.core.network.dtos.ChapterContentDto
 import com.biblelib.core.network.dtos.ContentItemDto
 import com.biblelib.core.network.dtos.primaryCountryName
+import com.biblelib.core.network.util.DownloadFailure
 import com.biblelib.core.network.util.RetryPolicy
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -37,6 +44,7 @@ class BibleRepo @Inject constructor(
     private val bookDao: BookDao,
     private val chapterDao: ChapterDao,
     private val verseDao: VerseDao,
+    private val healthStore: BibleHealthStore,
 ) {
     private val gson = Gson()
     suspend fun fetchAvailableBibles(): List<BibleInfoDto> =
@@ -188,6 +196,131 @@ class BibleRepo @Inject constructor(
         return verseEntities
     }
 
+    /** Scans what is stored on the device (no network) and remembers the result. */
+    suspend fun checkHealth(abbr: String): BibleHealth? = withContext(Dispatchers.IO) {
+        if (bibleDao.getByAbbr(abbr) == null) return@withContext null
+
+        val books = bookDao.getByBible(abbr).map { book ->
+            // One book at a time keeps memory use small.
+            val saved = verseDao.getByBook(abbr, book.id).associateBy { it.chapterId }
+            BookInput(
+                id = book.id,
+                name = book.name,
+                chapters = chapterDao.getByBook(abbr, book.id).map { chapter ->
+                    val row = saved[chapter.id]
+                    ChapterInput(
+                        id = chapter.id,
+                        number = chapter.number,
+                        expectedVerses = row?.verseCount,
+                        foundVerses = row?.let { countVerses(it.contentJson) },
+                    )
+                },
+            )
+        }
+
+        BibleHealthCalculator.evaluate(books, healthStore.confirmedChapters(abbr)).also {
+            healthStore.save(abbr, it.summary(System.currentTimeMillis()))
+        }
+    }
+
+    /**
+     * Refreshes the book and chapter lists, then fetches only the chapters that are missing
+     * or short. Each chapter is saved as it arrives, so an interrupted repair resumes.
+     */
+    suspend fun repairBible(
+        abbr: String,
+        onProgress: suspend (Float) -> Unit = {},
+    ): BibleHealth? = withContext(Dispatchers.IO) {
+        if (bibleDao.getByAbbr(abbr) == null) return@withContext null
+        val path = resolvePath(abbr)
+
+        saveBookAndChapterLists(abbr, path)
+        val before = checkHealth(abbr) ?: return@withContext null
+        val pending = before.books.flatMap { book -> book.issues.map { book.id to it } }
+
+        val semaphore = Semaphore(MAX_CONCURRENT_REPAIRS)
+        val mutex = Mutex()
+        var finished = 0
+
+        coroutineScope {
+            pending.map { (bookId, issue) ->
+                async {
+                    semaphore.withPermit {
+                        try {
+                            repairChapter(abbr, path, bookId, issue.chapterId, issue.number, issue.foundVerses)
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            // Losing the connection ends the run; one bad chapter does not.
+                            if (RetryPolicy.classify(e) is DownloadFailure.Network) throw e
+                            Log.w(TAG, "Couldn't repair ${issue.chapterId} for $abbr", e)
+                        }
+                        mutex.withLock {
+                            finished++
+                            onProgress(finished.toFloat() / pending.size)
+                        }
+                    }
+                }
+            }.awaitAll()
+        }
+
+        checkHealth(abbr)?.also {
+            if (it.isComplete) bibleDao.markDownloaded(abbr) else markFailedIfUnfinished(abbr)
+        }
+    }
+
+    private suspend fun repairChapter(
+        abbr: String,
+        path: String,
+        bookId: String,
+        chapterId: String,
+        number: String,
+        storedVerses: Int,
+    ) {
+        val content = RetryPolicy.retrying { service.getVersesForChapter(path, bookId, number) }
+        val verses = extractVerses(content)
+        val found = verses.distinctBy { it.number }.size
+
+        // An empty reply for a chapter that should have verses is a failure, not a fix.
+        if (found == 0 && content.verseCount > 0) return
+        // Never replace what we have with something shorter.
+        if (found < storedVerses) return
+
+        verseDao.insert(
+            VerseEntity(
+                chapterId = chapterId,
+                bibleAbbr = abbr,
+                bookId = bookId,
+                verseCount = content.verseCount,
+                contentJson = gson.toJson(verses),
+            )
+        )
+        // Freshly fetched and still short: this is how the translation is published.
+        if (found == 0 || found < content.verseCount) {
+            healthStore.addConfirmed(abbr, setOf(chapterId))
+        }
+    }
+
+    private fun countVerses(json: String): Int = runCatching {
+        val type = object : TypeToken<List<VerseDisplay>>() {}.type
+        gson.fromJson<List<VerseDisplay>>(json, type).distinctBy { it.number }.size
+    }.getOrDefault(0)
+
+    private suspend fun saveBookAndChapterLists(abbr: String, path: String) {
+        val books = RetryPolicy.retrying { service.getBooks(path) }
+        bookDao.insertAll(
+            books.mapIndexed { i, dto ->
+                BookEntity(dto.id, abbr, dto.abbreviation, dto.name, dto.nameLong, i)
+            }
+        )
+        val chapters = RetryPolicy.retrying { service.getChapters(path) }
+        chapterDao.insertAll(
+            chapters.values.flatten().map {
+                ChapterEntity(it.id, abbr, it.bookId, it.number, it.reference)
+            }
+        )
+    }
+
     suspend fun getLocalBooks(abbr: String): List<BookEntity> =
         withContext(Dispatchers.IO) { bookDao.getByBible(abbr) }
 
@@ -222,12 +355,14 @@ class BibleRepo @Inject constructor(
         bookDao.deleteByBible(abbr)
         chapterDao.deleteByBible(abbr)
         verseDao.deleteByBible(abbr)
+        healthStore.clear(abbr)
     }
 
     suspend fun clearBibleContent(abbr: String) = withContext(Dispatchers.IO) {
         bookDao.deleteByBible(abbr)
         chapterDao.deleteByBible(abbr)
         verseDao.deleteByBible(abbr)
+        healthStore.clear(abbr)
         bibleDao.getByAbbr(abbr)?.let { existing ->
             bibleDao.insert(
                 existing.copy(isDownloaded = false, downloadProgress = 0f, downloadFailed = false)
@@ -240,11 +375,17 @@ class BibleRepo @Inject constructor(
         bibleDao.markFailed(abbr, progress)
     }
 
+    /** Stops a half-downloaded Bible from looking as though it is still downloading. */
+    suspend fun markFailedIfUnfinished(abbr: String) {
+        if (bibleDao.getByAbbr(abbr)?.isDownloaded == false) markDownloadFailed(abbr)
+    }
+
     suspend fun deleteAllData() = withContext(Dispatchers.IO) {
         bibleDao.deleteAll()
         bookDao.deleteAll()
         chapterDao.deleteAll()
         verseDao.deleteAll()
+        healthStore.clearAll()
     }
 
     private fun extractVerses(content: ChapterContentDto): List<VerseDisplay> {
@@ -258,7 +399,8 @@ class BibleRepo @Inject constructor(
                 if (item == null) continue
 
                 if (item.type == "tag" && item.name == "verse") {
-                    currentVerseNumber = item.attrs?.get("number")?.toIntOrNull() ?: currentVerseNumber
+                    currentVerseNumber = item.attrs?.get("number")
+                        ?.takeWhile { it.isDigit() }?.toIntOrNull() ?: currentVerseNumber
                     currentVerseId = item.attrs?.get("sid")?.replace(" ", ".") ?: ""
                 } else if (item.type == "text" && item.text != null) {
                     val verseId = item.attrs?.get("verseId") ?: ""
@@ -292,5 +434,6 @@ class BibleRepo @Inject constructor(
     companion object {
         private const val TAG = "BibleRepo"
         private const val MAX_CONCURRENT_BOOK_BATCHES = 20
+        private const val MAX_CONCURRENT_REPAIRS = 8
     }
 }

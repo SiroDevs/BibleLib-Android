@@ -15,6 +15,7 @@ import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.DataUsage
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material3.VerticalDivider
@@ -75,6 +76,15 @@ fun SettingsSplitPane(
                     subtitle = stringResource(R.string.settings_reading_summary),
                     selected = selectedDetail == Routes.READING_SETTINGS,
                     onClick = { selectedDetail = Routes.READING_SETTINGS },
+                )
+            }
+            item {
+                SettingsNavRow(
+                    icon = Icons.Default.Language,
+                    title = stringResource(R.string.settings_language),
+                    subtitle = stringResource(R.string.settings_language_summary),
+                    selected = selectedDetail == Routes.LANGUAGE_SETTINGS,
+                    onClick = { selectedDetail = Routes.LANGUAGE_SETTINGS },
                 )
             }
             item {
@@ -151,6 +161,11 @@ fun SettingsSplitPane(
                     navController = navController,
                     settViewModel = settingsViewModel,
                     themeRepo = themeRepo,
+                    showGoBack = false,
+                )
+                Routes.LANGUAGE_SETTINGS -> LanguageSettingsScreen(
+                    navController = navController,
+                    settingsViewModel = settingsViewModel,
                     showGoBack = false,
                 )
                 else -> additionalDetailContent(selectedDetail)

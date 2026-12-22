@@ -5,6 +5,7 @@ import android.util.Log
 import com.biblelib.core.common.entity.UiState
 import com.biblelib.core.data.repos.BibleRepo
 import com.biblelib.core.data.repos.PrefsRepo
+import com.biblelib.core.data.worker.BibleHealthScheduler
 import com.biblelib.core.data.worker.SyncScheduler
 import com.biblelib.core.network.dtos.BibleInfoDto
 import kotlinx.coroutines.CoroutineScope
@@ -117,6 +118,7 @@ class FirstTimeSelectionController(
         }
 
         prefsRepo.isPrimaryLoaded = true
+        BibleHealthScheduler.check(context, primary.abbreviation)
 
         SyncScheduler.scheduleSecondaryDownloads(
             context,

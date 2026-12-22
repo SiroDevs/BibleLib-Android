@@ -42,6 +42,7 @@ fun SecondaryBiblesCard(
     onMove: (String, Int) -> Unit,
     onRemove: (String) -> Unit,
     onDelete: (BibleEntity) -> Unit,
+    actions: BibleRowActions,
 ) {
     var reordering by remember { mutableStateOf(false) }
     val showReorderControls = reordering && secondaryBibles.size > 1
@@ -92,6 +93,10 @@ fun SecondaryBiblesCard(
                         isSecondary = true,
                         onDelete = { onDelete(bible) },
                         onToggleSecondary = { onRemove(abbr) },
+                        onOpen = { actions.open(abbr) },
+                        showWarning = actions.hasWarning(bible),
+                        onContinueDownload = { actions.resume(abbr) },
+                        onRestartDownload = { actions.restart(abbr) },
                         leadingContent = if (showReorderControls) {
                             {
                                 Column(
@@ -129,6 +134,7 @@ fun OtherBiblesCard(
     secondaryCount: Int,
     onAddToSecondary: (String) -> Unit,
     onDelete: (BibleEntity) -> Unit,
+    actions: BibleRowActions,
 ) {
     val atCap = secondaryCount >= PrefsRepo.MAX_SECONDARY_BIBLES
 
@@ -155,6 +161,10 @@ fun OtherBiblesCard(
                     progress = downloadProgress[bible.abbreviation],
                     isSecondary = false,
                     onDelete = { onDelete(bible) },
+                    onOpen = { actions.open(bible.abbreviation) },
+                    showWarning = actions.hasWarning(bible),
+                    onContinueDownload = { actions.resume(bible.abbreviation) },
+                    onRestartDownload = { actions.restart(bible.abbreviation) },
                     onToggleSecondary = if (canAddToSecondary && !atCap) {
                         { onAddToSecondary(bible.abbreviation) }
                     } else null,
@@ -166,3 +176,11 @@ fun OtherBiblesCard(
         }
     }
 }
+
+/** What a Bible row can do, bundled so the cards don't need a parameter for each. */
+class BibleRowActions(
+    val open: (String) -> Unit,
+    val resume: (String) -> Unit,
+    val restart: (String) -> Unit,
+    val hasWarning: (BibleEntity) -> Boolean,
+)

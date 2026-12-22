@@ -11,6 +11,7 @@ import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.MenuBook
 import androidx.compose.material.icons.filled.DataUsage
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.MonetizationOn
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Palette
@@ -115,6 +116,14 @@ fun SettingsScreen(
                         title = stringResource(R.string.settings_reading),
                         subtitle = stringResource(R.string.settings_reading_summary),
                         onClick = { navController.navigate(Routes.READING_SETTINGS) },
+                    )
+                }
+                item {
+                    SettingsNavRow(
+                        icon = Icons.Default.Language,
+                        title = stringResource(R.string.settings_language),
+                        subtitle = stringResource(R.string.settings_language_summary),
+                        onClick = { navController.navigate(Routes.LANGUAGE_SETTINGS) },
                     )
                 }
 

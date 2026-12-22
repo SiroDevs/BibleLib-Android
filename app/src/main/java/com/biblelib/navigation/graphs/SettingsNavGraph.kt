@@ -16,6 +16,7 @@ import com.biblelib.feature.help.view.HelpScreen
 import com.biblelib.feature.how_it_works.view.HowItWorksScreen
 import com.biblelib.feature.settings.view.screen.AppearanceSettingsScreen
 import com.biblelib.feature.settings.view.screen.DataSettingsScreen
+import com.biblelib.feature.settings.view.screen.LanguageSettingsScreen
 import com.biblelib.feature.settings.view.screen.ReadingSettingsScreen
 import com.biblelib.feature.settings.view.screen.SettingsScreen
 import com.biblelib.feature.settings.viewmodel.SettingsViewModel
@@ -85,6 +86,14 @@ fun NavGraphBuilder.settingsGraph(
             navController = navController,
             mainViewModel = mainViewModel,
             settViewModel = settingsVm,
+        )
+    }
+
+    composable(Routes.LANGUAGE_SETTINGS) {
+        val settingsVm: SettingsViewModel = hiltViewModel()
+        LanguageSettingsScreen(
+            navController = navController,
+            settingsViewModel = settingsVm,
         )
     }
 }

@@ -286,18 +286,19 @@ STORE_FILE=release.jks
 Then build:
 
 ```bash
-./gradlew :app:bundleRelease    # AAB for Play Store
-./gradlew :app:assembleRelease  # APK for direct install
+./gradlew :app:bundlePlayRelease     # AAB for Google Play
+./gradlew :app:assembleHuaweiRelease # APK for Huawei AppGallery
 ```
 
 ### 4. GitHub Actions production release
 
 The workflow in `.github/workflows/release-android.yml` runs on pushes to
-`main` or manually from **Actions**. It compares `versionName` and
+`stable` or manually from **Actions**. It compares `versionName` and
 `versionCode` in `app/build.gradle.kts` with the latest GitHub release. A new
-version builds a signed APK and AAB, uploads the AAB to the Play Store
-production track, then creates a GitHub Release containing the APK. Play
-review and processing still apply.
+version builds a signed Play AAB and Huawei APK independently. The AAB is
+uploaded to the Google Play production track, while the APK is submitted to
+AppGallery and published in the GitHub release. Store review and processing
+still apply.
 
 Before the first run:
 
@@ -314,16 +315,22 @@ Before the first run:
    | `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` | Google Play service account JSON key |
    | `PAYSTACK_SECRET_KEY` | Optional; needed for live Paystack donations |
    | `SENTRY_AUTH_TOKEN` | Optional; enables Sentry source and mapping uploads |
+   | `HUAWEI_APP_ID` | AppGallery Connect app ID for `com.biblelib` |
+   | `HUAWEI_SERVICE_ACCOUNT_JSON` | Complete Huawei service-account credential JSON |
 
 2. Enable the Google Play Android Developer API. Add the service account to
    Play Console and grant it permission to release `com.biblelib` to
    production.
-3. Ensure the `com.biblelib` app exists in Play Console and Play App Signing
+3. Create an AppGallery Connect service account with permission to manage the
+   BibleLib app. Add `HUAWEI_CHINESE_MAINLAND_FLAG` (`0` or `1`) as a GitHub
+   Actions variable. Optionally add `HUAWEI_API_DOMAIN` when the project uses
+   a non-default AppGallery region.
+4. Ensure the `com.biblelib` app exists in Play Console and Play App Signing
    is enabled. If this is the replacement keystore for a lost upload key,
    request an upload key reset using `app/keystore/upload_certificate.pem` and
    wait until the reset is active. The Android secrets above must match the
    active upload key.
-4. Increase both `versionName` and `versionCode` for each release. The
+5. Increase both `versionName` and `versionCode` for each release. The
    workflow skips versions that are not newer than the latest GitHub release
    and fails if the build number is not higher than the previous release.
    If earlier Play releases were made outside GitHub Releases, make sure the

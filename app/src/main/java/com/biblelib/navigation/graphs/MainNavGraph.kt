@@ -1,5 +1,7 @@
 package com.biblelib.navigation.graphs
 
+import com.biblelib.feature.bibles.view.screens.BibleDashboardScreen
+import com.biblelib.feature.bibles.view.screens.BibleMissingScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -11,10 +13,11 @@ import com.biblelib.core.data.repos.PrefsRepo
 import com.biblelib.core.data.repos.ThemeRepo
 import com.biblelib.core.ui.viewmodel.MainViewModel
 import com.biblelib.core.ui.utils.AdaptiveWindowInfo
+import com.biblelib.navigation.ReaderNavigationFrame
 import com.biblelib.feature.bibles.view.screens.BiblesScreen
 import com.biblelib.feature.bibles.viewmodel.BiblesViewModel
-import com.biblelib.feature.bookmark_notes.view.BookmarkNotesScreen
-import com.biblelib.feature.bookmark_notes.viewmodel.BookmarkNotesViewModel
+import com.biblelib.feature.saved.view.SavedScreen
+import com.biblelib.feature.saved.viewmodel.SavedViewModel
 import com.biblelib.feature.casting.view.screen.CastingScreen
 import com.biblelib.feature.casting.viewmodel.CastingViewModel
 import com.biblelib.feature.history.view.HistoryScreen
@@ -33,6 +36,7 @@ fun NavGraphBuilder.mainGraph(
     prefsRepo: PrefsRepo,
     mainViewModel: MainViewModel,
     adaptiveWindowInfo: AdaptiveWindowInfo,
+    showReaderNavigationRail: Boolean,
     onExpand: (() -> Unit)?,
     isAdaptiveLayout: Boolean,
     onOpenInReader: ((String, String, String, String, String) -> Unit)?,
@@ -64,19 +68,24 @@ fun NavGraphBuilder.mainGraph(
         val verseId = Routes.decode(backStackEntry.arguments?.getString("verseId") ?: "")
         val searchQuery = Routes.decode(backStackEntry.arguments?.getString("searchQuery") ?: "")
         val viewModel: ReaderViewModel = hiltViewModel()
-        ReaderScreen(
+        ReaderNavigationFrame(
             navController = navController,
-            viewModel = viewModel,
-            initialBible = bibleName,
-            initialBibleAbbr = bibleAbbr,
-            initialBookId = bookId,
-            initialChapterId = chapterId,
-            initialVerseId = verseId,
-            initialSearchQry = searchQuery,
-            themeRepo = themeRepo,
-            prefsRepo = prefsRepo,
-            adaptiveWindowInfo = adaptiveWindowInfo,
-        )
+            showNavigationRail = showReaderNavigationRail,
+        ) {
+            ReaderScreen(
+                navController = navController,
+                viewModel = viewModel,
+                initialBible = bibleName,
+                initialBibleAbbr = bibleAbbr,
+                initialBookId = bookId,
+                initialChapterId = chapterId,
+                initialVerseId = verseId,
+                initialSearchQry = searchQuery,
+                themeRepo = themeRepo,
+                prefsRepo = prefsRepo,
+                adaptiveWindowInfo = adaptiveWindowInfo,
+            )
+        }
     }
 
     composable(
@@ -121,9 +130,9 @@ fun NavGraphBuilder.mainGraph(
         )
     }
 
-    composable(Routes.BOOKMARKS_NOTES) {
-        val viewModel: BookmarkNotesViewModel = hiltViewModel()
-        BookmarkNotesScreen(
+    composable(Routes.SAVED) {
+        val viewModel: SavedViewModel = hiltViewModel()
+        SavedScreen(
             navController = navController,
             viewModel = viewModel,
             onExpand = onExpand,
@@ -139,6 +148,20 @@ fun NavGraphBuilder.mainGraph(
             mainViewModel = mainViewModel,
             viewModel = biblesVm,
         )
+    }
+
+    composable(
+        route = Routes.BIBLE_DASHBOARD,
+        arguments = listOf(navArgument("abbr") { type = NavType.StringType }),
+    ) {
+        BibleDashboardScreen(navController = navController, viewModel = hiltViewModel())
+    }
+
+    composable(
+        route = Routes.BIBLE_MISSING,
+        arguments = listOf(navArgument("abbr") { type = NavType.StringType }),
+    ) {
+        BibleMissingScreen(navController = navController, viewModel = hiltViewModel())
     }
 
     composable(Routes.CASTING) {

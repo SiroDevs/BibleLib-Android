@@ -136,7 +136,7 @@ fun ReaderTopBar(
                         leadingIcon = { Icon(Icons.AutoMirrored.Filled.ListAlt, null) },
                         onClick = {
                             showMoreMenu = false
-                            navController.navigate(Routes.SCRIPTURE_LISTS)
+                            navController.navigate(Routes.SCRIPTURES)
                         },
                     )
                     DropdownMenuItem(
@@ -144,7 +144,7 @@ fun ReaderTopBar(
                         leadingIcon = { Icon(Icons.Default.Bookmarks, null) },
                         onClick = {
                             showMoreMenu = false
-                            navController.navigate(Routes.BOOKMARKS_NOTES)
+                            navController.navigate(Routes.SAVED)
                         },
                     )
                     DropdownMenuItem(

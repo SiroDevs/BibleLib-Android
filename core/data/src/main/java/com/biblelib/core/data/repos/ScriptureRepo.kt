@@ -35,6 +35,9 @@ class ScriptureRepo @Inject constructor(
     suspend fun getItemCount(listId: Long): Int =
         withContext(Dispatchers.IO) { itemDao.countForList(listId) }
 
+    suspend fun countForBible(abbr: String): Int =
+        withContext(Dispatchers.IO) { itemDao.countForBible(abbr) }
+
     suspend fun renameList(listId: Long, name: String) =
         withContext(Dispatchers.IO) { listDao.rename(listId, name) }
 

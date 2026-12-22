@@ -4,7 +4,7 @@ set -euo pipefail
 pr_number=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" \
   --jq '[.[] | select(.merged_at != null)] | sort_by(.merged_at) | last | .number // empty' || true)
 if [ -z "${pr_number:-}" ]; then
-  pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --state merged --base main \
+  pr_number=$(gh pr list --repo "$GITHUB_REPOSITORY" --state merged --base stable \
     --limit 1 --json number --jq '.[0].number // empty' || true)
 fi
 

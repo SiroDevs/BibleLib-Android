@@ -39,6 +39,6 @@ object DatabaseModule {
     @Provides fun provideSearchDao(db: AppDatabase): SearchDao = db.searchesDao()
     @Provides fun provideBookmarkDao(db: AppDatabase): BookmarkDao = db.bookmarksDao()
     @Provides fun provideNoteDao(db: AppDatabase): NoteDao = db.notesDao()
-    @Provides fun provideScriptureListDao(db: AppDatabase): ScriptureListDao = db.scriptureListsDao()
-    @Provides fun provideScriptureItemDao(db: AppDatabase): ScriptureItemDao = db.scriptureItemsDao()
+    @Provides fun provideScriptureListsDao(db: AppDatabase): ScriptureListDao = db.scriptureListDao()
+    @Provides fun provideScriptureItemDao(db: AppDatabase): ScriptureItemDao = db.scriptureItemDao()
 }

@@ -7,12 +7,12 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.biblelib.core.common.utils.Routes
-import com.biblelib.feature.scripture_opener.lists.view.screens.ScriptureListDetailScreen
-import com.biblelib.feature.scripture_opener.lists.view.screens.ScriptureListScreen
-import com.biblelib.feature.scripture_opener.lists.viewmodel.ScriptureListDetailViewModel
-import com.biblelib.feature.scripture_opener.lists.viewmodel.ScriptureListsViewModel
-import com.biblelib.feature.scripture_opener.opener.view.screens.ScriptureOpenerScreen
-import com.biblelib.feature.scripture_opener.opener.viewmodel.ScriptureOpenerViewModel
+import com.biblelib.feature.scriptures.detail.view.ScriptureScreen
+import com.biblelib.feature.scriptures.lists.view.ScripturesScreen
+import com.biblelib.feature.scriptures.detail.viewmodel.ScriptureViewModel
+import com.biblelib.feature.scriptures.lists.viewmodel.ScripturessViewModel
+import com.biblelib.feature.scriptures.opener.view.screens.ScriptureOpenerScreen
+import com.biblelib.feature.scriptures.opener.viewmodel.ScriptureOpenerViewModel
 import com.biblelib.feature.search.view.screen.SearchScreen
 import com.biblelib.feature.search.viewmodel.SearchViewModel
 
@@ -35,7 +35,7 @@ fun NavGraphBuilder.searchGraph(
     }
 
     composable(
-        route = Routes.SCRIPTURE_OPENER,
+        route = Routes.scriptures,
         arguments = listOf(
             navArgument("bibleAbbr") { type = NavType.StringType; defaultValue = "" },
             navArgument("bibleName") { type = NavType.StringType; defaultValue = "" },
@@ -53,9 +53,9 @@ fun NavGraphBuilder.searchGraph(
         )
     }
 
-    composable(Routes.SCRIPTURE_LISTS) {
-        val viewModel: ScriptureListsViewModel = hiltViewModel()
-        ScriptureListScreen(
+    composable(Routes.SCRIPTURES) {
+        val viewModel: ScripturessViewModel = hiltViewModel()
+        ScripturesScreen(
             navController = navController,
             viewModel = viewModel,
             onExpand = onExpand,
@@ -63,14 +63,14 @@ fun NavGraphBuilder.searchGraph(
     }
 
     composable(
-        route = Routes.SCRIPTURE_LIST_DETAIL,
+        route = Routes.SCRIPTURE_DETAIL,
         arguments = listOf(
             navArgument("listId") { type = NavType.LongType },
         ),
     ) { backStackEntry ->
         val listId = backStackEntry.arguments?.getLong("listId") ?: 0L
-        val viewModel: ScriptureListDetailViewModel = hiltViewModel()
-        ScriptureListDetailScreen(
+        val viewModel: ScriptureViewModel = hiltViewModel()
+        ScriptureScreen(
             navController = navController,
             viewModel = viewModel,
             listId = listId,

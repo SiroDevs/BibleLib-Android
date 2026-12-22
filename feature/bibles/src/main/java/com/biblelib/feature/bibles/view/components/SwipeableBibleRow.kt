@@ -1,5 +1,7 @@
 package com.biblelib.feature.bibles.view.components
 
+import androidx.compose.foundation.clickable
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -54,6 +56,8 @@ fun SwipeableBibleRow(
     leadingContent: (@Composable () -> Unit)? = null,
     onContinueDownload: (() -> Unit)? = null,
     onRestartDownload: (() -> Unit)? = null,
+    onOpen: () -> Unit = {},
+    showWarning: Boolean = false,
 ) {
     val dismissState = rememberSwipeToDismissBoxState(
         confirmValueChange = { value ->
@@ -105,10 +109,19 @@ fun SwipeableBibleRow(
                 Box(Modifier.padding(end = 4.dp)) { leadingContent() }
             }
 
-            Box(Modifier.weight(1f)) {
+            Box(Modifier.weight(1f).clickable(onClick = onOpen)) {
                 BiblePill(
                     bible = bible,
                     progress = downloadProgress,
+                )
+            }
+
+            if (showWarning) {
+                Icon(
+                    Icons.Default.Warning,
+                    contentDescription = "Content missing",
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.padding(start = 8.dp),
                 )
             }
 

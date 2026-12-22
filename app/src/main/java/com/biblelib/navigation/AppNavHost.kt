@@ -63,16 +63,13 @@ fun AppNavHost(
     val onExpandCurrentScreen: () -> Unit = {
         navController.currentDestination?.route?.let { expandedRoute = it }
     }
-    val isSettingsRoute = currentRoute in setOf(
-        Routes.SETTINGS, Routes.APPEARANCE_SETTINGS, Routes.READING_SETTINGS, Routes.DATA_SETTINGS,
-    )
     val splitReaderRoute = currentRoute in setOf(
-        Routes.SEARCH, Routes.SCRIPTURE_OPENER, Routes.SCRIPTURE_LISTS, Routes.SCRIPTURE_LIST_DETAIL,
-        Routes.HISTORY, Routes.BOOKMARKS_NOTES,
+        Routes.SEARCH, Routes.scriptures, Routes.SCRIPTURES, Routes.SCRIPTURE_DETAIL,
+        Routes.HISTORY, Routes.SAVED,
     )
     val isExpanded = currentRoute != null && expandedRoute == currentRoute
-    val showNavigationRail = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT &&
-            currentDestination?.route != Routes.SELECTION && !isSettingsRoute && !isExpanded
+    val showReaderNavigationRail = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT &&
+            (currentRoute == Routes.READER || splitReaderRoute) && !isExpanded
     val showReaderPane = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT &&
             splitReaderRoute && !isExpanded
     val splitReaderViewModel: ReaderViewModel? = if (showReaderPane) {
@@ -86,25 +83,21 @@ fun AppNavHost(
         }
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val railWidth = if (showNavigationRail) 80.dp else 0.dp
         val paneGap = when {
             !showReaderPane -> 0.dp
             adaptiveWindowInfo.hasVerticalSeparatingHinge -> adaptiveWindowInfo.verticalHingeGutter
             else -> 1.dp
         }
-        val availablePaneWidth = (maxWidth - railWidth - paneGap).coerceAtLeast(1.dp)
-        val leftPaneWidth = if (adaptiveWindowInfo.hasVerticalSeparatingHinge) {
-            (maxWidth / 2 - railWidth - paneGap / 2).coerceIn(1.dp, availablePaneWidth - 1.dp)
-        } else availablePaneWidth / 2
+        val availablePaneWidth = (maxWidth - paneGap).coerceAtLeast(1.dp)
+        val unclampedLeftPaneWidth = if (adaptiveWindowInfo.hasVerticalSeparatingHinge) {
+            availablePaneWidth / 2
+        } else {
+            (availablePaneWidth + NAVIGATION_RAIL_WIDTH) / 2
+        }
+        val leftPaneWidth = unclampedLeftPaneWidth.coerceIn(1.dp, availablePaneWidth - 1.dp)
         val leftPaneWeight = leftPaneWidth / availablePaneWidth
 
         Row(Modifier.fillMaxSize()) {
-            if (showNavigationRail) {
-                PrimaryNavigationRail(
-                    navController = navController,
-                    currentDestination = currentDestination,
-                )
-            }
             if (showReaderPane) {
                 AdaptiveReaderPane(
                     navController = navController,
@@ -133,6 +126,7 @@ fun AppNavHost(
                     prefsRepo = prefsRepo,
                     mainViewModel = mainViewModel,
                     adaptiveWindowInfo = adaptiveWindowInfo,
+                    showReaderNavigationRail = showReaderNavigationRail,
                     onExpand = onExpandCurrentScreen.takeIf { showReaderPane },
                     isAdaptiveLayout = adaptiveWindowInfo.widthClass != AdaptiveWidthClass.COMPACT,
                     onOpenInReader = onOpenInReader,

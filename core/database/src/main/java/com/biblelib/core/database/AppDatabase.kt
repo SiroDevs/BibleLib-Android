@@ -48,6 +48,6 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun searchesDao(): SearchDao
     abstract fun bookmarksDao(): BookmarkDao
     abstract fun notesDao(): NoteDao
-    abstract fun scriptureListsDao(): ScriptureListDao
-    abstract fun scriptureItemsDao(): ScriptureItemDao
+    abstract fun scriptureListDao(): ScriptureListDao
+    abstract fun scriptureItemDao(): ScriptureItemDao
 }

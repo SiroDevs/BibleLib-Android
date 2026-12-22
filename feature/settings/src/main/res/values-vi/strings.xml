@@ -1,0 +1,26 @@
+<resources>
+    <string name="settings_title">BibleLib: Trình đọc nhiều Bản Kinh Thánh</string>
+    <string name="settings_more">Thêm</string>
+    <string name="settings_reset_app_data">Đặt lại dữ liệu ứng dụng</string>
+    <string name="settings_preferences_group">Tùy chọn</string>
+    <string name="settings_appearance">Giao diện</string>
+    <string name="settings_appearance_summary">Chủ đề, nền trình đọc</string>
+    <string name="settings_reading">Đọc</string>
+    <string name="settings_reading_summary">Phông chữ, kích thước</string>
+    <string name="settings_language">Ngôn ngữ</string>
+    <string name="settings_language_summary">Chọn ngôn ngữ ứng dụng</string>
+    <string name="settings_language_title">Ngôn ngữ</string>
+    <string name="settings_language_group">Ngôn ngữ ứng dụng</string>
+    <string name="settings_bibles_group">KINH THÁNH</string>
+    <string name="settings_manage_bibles">Quản lý Kinh Thánh</string>
+    <string name="settings_manage_bibles_summary">Kinh Thánh chính và phụ</string>
+    <string name="settings_support_group">HỖ TRỢ</string>
+    <string name="settings_donate">Ủng hộ BibleLib</string>
+    <string name="settings_donate_summary">BibleLib trân trọng sự ủng hộ của bạn</string>
+    <string name="settings_help">Trợ giúp và hỗ trợ</string>
+    <string name="settings_help_summary">Gửi khiếu nại hoặc lời khen</string>
+    <string name="settings_user_manual_group">HƯỚNG DẪN SỬ DỤNG</string>
+    <string name="settings_how_it_works">Cách hoạt động</string>
+    <string name="settings_how_it_works_summary">Tìm hiểu các tính năng của BibleLib</string>
+    <string name="settings_also_by">Cũng từ Siro Devs</string>
+</resources>

@@ -16,6 +16,9 @@ interface ScriptureItemDao {
     @Query("SELECT COUNT(*) FROM scripture_items WHERE listId = :listId")
     suspend fun countForList(listId: Long): Int
 
+    @Query("SELECT COUNT(*) FROM scripture_items WHERE bibleAbbr = :abbr")
+    suspend fun countForBible(abbr: String): Int
+
     @Query("DELETE FROM scripture_items WHERE listId = :listId")
     suspend fun deleteForList(listId: Long)
 

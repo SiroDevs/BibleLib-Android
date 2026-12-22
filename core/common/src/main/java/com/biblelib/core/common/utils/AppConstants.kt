@@ -19,7 +19,7 @@ object CrossPromo {
     const val CHURCHLIB_URL = "https://churchlib.sirodevs.com"
 
     const val PROMO_FIRST_DELAY_MS = 60 * 60 * 1000L
-    const val PROMO_REMIND_DELAY_MS = 3 * 60 * 60 * 1000L
+    const val PROMO_REMIND_DELAY_MS = 7 * 24 * 60 * 60 * 1000L
 }
 
 object PayConstants {
@@ -60,6 +60,7 @@ object PrefConstants {
     const val LAST_VERSE_ID = "lastVerseId"
     const val READER_FONT_FAMILY = "readerFontFamily"
     const val READER_BACKGROUND = "readerBackground"
+    const val HAS_INITIALIZED_LANGUAGE = "hasInitializedLanguage"
 }
 
 object Routes {
@@ -73,12 +74,21 @@ object Routes {
     const val HOW_IT_WORKS = "how_it_works"
     const val HELP = "help"
     const val DONATION = "donation"
-    const val BOOKMARKS_NOTES = "bookmarks_notes"
+    const val SAVED = "saved"
     const val BIBLES = "bibles"
     const val APPEARANCE_SETTINGS = "appearance_settings"
     const val READING_SETTINGS = "reading_settings"
     const val DATA_SETTINGS = "data_settings"
+    const val LANGUAGE_SETTINGS = "language_settings"
     const val CASTING = "casting"
+    const val BIBLE_DASHBOARD = "bible_dashboard/{abbr}"
+    const val BIBLE_MISSING = "bible_missing/{abbr}"
+
+    fun bibleDashboard(abbr: String) = "bible_dashboard/${encodePath(abbr)}"
+    fun bibleMissing(abbr: String) = "bible_missing/${encodePath(abbr)}"
+
+    private fun encodePath(value: String) =
+        URLEncoder.encode(value, StandardCharsets.UTF_8.toString()).replace("+", "%20")
 
     fun reader(
         bibleAbbr: String = "",
@@ -120,18 +130,18 @@ object Routes {
         return "payment_webview/$encoded"
     }
 
-    const val SCRIPTURE_OPENER = "scripture_opener?bibleAbbr={bibleAbbr}&bibleName={bibleName}"
+    const val scriptures = "scriptures?bibleAbbr={bibleAbbr}&bibleName={bibleName}"
 
     fun scriptureOpener(bibleAbbr: String, bibleName: String): String {
         val encodedName = URLEncoder.encode(bibleName, StandardCharsets.UTF_8.toString())
-        return "scripture_opener?bibleAbbr=$bibleAbbr&bibleName=$encodedName"
+        return "scriptures?bibleAbbr=$bibleAbbr&bibleName=$encodedName"
     }
 
-    const val SCRIPTURE_LISTS = "scripture_lists"
+    const val SCRIPTURES = "SCRIPTURES"
 
-    const val SCRIPTURE_LIST_DETAIL = "scripture_list_detail/{listId}"
+    const val SCRIPTURE_DETAIL = "SCRIPTURE_DETAIL/{listId}"
 
-    fun scriptureListDetail(listId: Long) = "scripture_list_detail/$listId"
+    fun Scripture(listId: Long) = "SCRIPTURE_DETAIL/$listId"
 
     fun decodeRedirectUrl(encoded: String): String =
         URLDecoder.decode(encoded, StandardCharsets.UTF_8.toString())
