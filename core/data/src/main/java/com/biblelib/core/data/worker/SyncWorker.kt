@@ -53,6 +53,7 @@ class SyncWorker @AssistedInject constructor(
 
             prefsRepo.lastSyncedAt = System.currentTimeMillis()
             DownloadNotifier.cancel(context, abbr)
+            BibleHealthScheduler.check(context, abbr)
             Log.d(TAG, "✅ Secondary bible $abbr downloaded")
             Result.success()
         } catch (e: Exception) {
@@ -66,6 +67,7 @@ class SyncWorker @AssistedInject constructor(
                 Result.retry()
             } else {
                 bibleRepo.markDownloadFailed(abbr)
+                BibleHealthScheduler.check(context, abbr) // records what's missing
                 DownloadNotifier.showFailed(context, abbr)
                 Result.failure()
             }

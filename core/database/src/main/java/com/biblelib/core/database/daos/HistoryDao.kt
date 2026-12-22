@@ -15,6 +15,12 @@ interface HistoryDao {
     @Query("SELECT * FROM histories WHERE bibleAbbr = :abbr AND chapterId = :chapterId AND dayKey = :dayKey LIMIT 1")
     suspend fun findForDay(abbr: String, chapterId: String, dayKey: String): HistoryEntity?
 
+    @Query("SELECT COUNT(*) FROM histories WHERE bibleAbbr = :abbr")
+    suspend fun countForBible(abbr: String): Int
+
+    @Query("SELECT MAX(readAt) FROM histories WHERE bibleAbbr = :abbr")
+    suspend fun lastReadAt(abbr: String): Long?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(history: HistoryEntity)
 

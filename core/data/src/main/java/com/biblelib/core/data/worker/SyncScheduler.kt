@@ -62,10 +62,12 @@ object SyncScheduler {
 
     fun cancelDownload(context: Context, abbr: String) {
         WorkManager.getInstance(context).cancelAllWorkByTag(abbr)
+        BibleHealthScheduler.cancel(context, abbr)
     }
 
     fun cancelAll(context: Context) {
         WorkManager.getInstance(context).cancelAllWorkByTag(SyncWorker.TAG)
+        WorkManager.getInstance(context).cancelAllWorkByTag(BibleHealthScheduler.TAG)
     }
 
     private fun uniqueWorkName(abbr: String) = "${SyncWorker.WORK_NAME_PREFIX}single_$abbr"

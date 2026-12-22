@@ -1,5 +1,8 @@
 package com.biblelib.feature.bibles.view.components
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -30,6 +33,7 @@ fun PrimaryBibleCard(
     primary: BibleEntity?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    showWarning: Boolean = false,
 ) {
     if (primary == null) {
         Text("No primary Bible set yet.", modifier = modifier)
@@ -77,6 +81,13 @@ fun PrimaryBibleCard(
                     "${primary.languageName.uppercase()} BIBLE • PRIMARY",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            if (showWarning) {
+                Icon(
+                    Icons.Default.Warning,
+                    contentDescription = "Content missing",
+                    tint = MaterialTheme.colorScheme.error,
                 )
             }
         }

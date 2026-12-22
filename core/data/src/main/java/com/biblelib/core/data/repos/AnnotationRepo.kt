@@ -81,6 +81,15 @@ class AnnotationRepo @Inject constructor(
         noteDao.deleteAll()
     }
 
+    suspend fun countBookmarks(abbr: String): Int =
+        withContext(Dispatchers.IO) { bookmarkDao.countBookmarks(abbr) }
+
+    suspend fun countHighlights(abbr: String): Int =
+        withContext(Dispatchers.IO) { bookmarkDao.countHighlights(abbr) }
+
+    suspend fun countNotes(abbr: String): Int =
+        withContext(Dispatchers.IO) { noteDao.countForBible(abbr) }
+
     companion object {
         val DEFAULT_BOOKMARK_COLOR: String? = null
     }

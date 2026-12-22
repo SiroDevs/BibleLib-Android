@@ -57,7 +57,7 @@ fun PrimaryNavigationRail(
         Routes.HISTORY -> Routes.HISTORY
         Routes.SAVED -> Routes.SAVED
         Routes.SETTINGS, Routes.APPEARANCE_SETTINGS, Routes.READING_SETTINGS, Routes.LANGUAGE_SETTINGS,
-        Routes.DATA_SETTINGS, Routes.BIBLES, Routes.DONATION, Routes.HELP,
+        Routes.DATA_SETTINGS, Routes.BIBLES, Routes.BIBLE_DASHBOARD, Routes.BIBLE_MISSING, Routes.DONATION, Routes.HELP,
         Routes.HOW_IT_WORKS -> Routes.SETTINGS
         else -> Routes.READER
     }

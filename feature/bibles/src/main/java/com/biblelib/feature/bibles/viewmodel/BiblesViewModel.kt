@@ -1,5 +1,9 @@
 package com.biblelib.feature.bibles.viewmodel
 
+import com.biblelib.core.common.helpers.NetworkUtils
+import com.biblelib.core.data.health.BibleHealthStore
+import com.biblelib.core.data.health.BibleHealthSummary
+import java.util.UUID
 import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -29,22 +33,39 @@ data class BiblesUiState(
     val secondaryBibles: List<String> = emptyList(),
     val showManagementInfo: Boolean = false,
     val showFirstOpenPrompt: Boolean = false,
+    val health: Map<String, BibleHealthSummary> = emptyMap(),
+    val isOnline: Boolean = true,
 )
 
 @HiltViewModel
 class BiblesViewModel @Inject constructor(
     private val bibleRepo: BibleRepo,
     private val prefsRepo: PrefsRepo,
+    private val healthStore: BibleHealthStore,
     @ApplicationContext private val context: Context,
 ) : ViewModel() {
 
     private val workManager = WorkManager.getInstance(context)
     private val observedAbbrs = mutableSetOf<String>()
+    private val handledWork = mutableSetOf<UUID>()
 
     private val _uiState = MutableStateFlow(BiblesUiState())
     val uiState: StateFlow<BiblesUiState> = _uiState.asStateFlow()
 
-    init { load() }
+    init {
+        load()
+        viewModelScope.launch {
+            healthStore.summaries.collect { health ->
+                _uiState.update { it.copy(health = health) }
+                load() // a background repair may have completed a Bible
+            }
+        }
+        viewModelScope.launch {
+            NetworkUtils.observeNetworkConnectivity(context).collect { online ->
+                _uiState.update { it.copy(isOnline = online) }
+            }
+        }
+    }
 
     fun load() {
         viewModelScope.launch {
@@ -94,8 +115,7 @@ class BiblesViewModel @Inject constructor(
                                     it.copy(downloadProgress = it.downloadProgress + (bible.abbreviation to progress))
                                 }
                             }
-                            if (info != null && info.state.isFinished) {
-                                observedAbbrs -= bible.abbreviation
+                            if (info != null && info.state.isFinished && handledWork.add(info.id)) {
                                 load()
                             }
                         }
@@ -105,7 +125,6 @@ class BiblesViewModel @Inject constructor(
 
     fun retryDownload(abbr: String) {
         viewModelScope.launch {
-            observedAbbrs -= abbr
             _uiState.update { it.copy(downloadProgress = it.downloadProgress + (abbr to 0f)) }
             SyncScheduler.scheduleSecondaryDownload(context, abbr)
             load()
@@ -114,7 +133,6 @@ class BiblesViewModel @Inject constructor(
 
     fun restartDownload(abbr: String) {
         viewModelScope.launch {
-            observedAbbrs -= abbr
             SyncScheduler.cancelDownload(context, abbr)
             bibleRepo.clearBibleContent(abbr)
             _uiState.update { it.copy(downloadProgress = it.downloadProgress + (abbr to 0f)) }

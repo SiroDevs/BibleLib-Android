@@ -9,6 +9,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.biblelib.navigation.AppNavHost
 import com.biblelib.core.data.repos.PrefsRepo
+import com.biblelib.core.data.worker.BibleHealthScheduler
 import com.biblelib.core.data.repos.ThemeMode
 import com.biblelib.core.data.repos.ThemeRepo
 import com.biblelib.core.design_system.theme.AppTheme
@@ -22,6 +23,11 @@ class MainActivity : AppCompatActivity() {
 
     @Inject
     lateinit var prefsRepo: PrefsRepo
+
+    override fun onStart() {
+        super.onStart()
+        BibleHealthScheduler.sweep(this)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()

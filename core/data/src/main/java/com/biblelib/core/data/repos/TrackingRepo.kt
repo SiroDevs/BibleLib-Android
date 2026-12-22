@@ -1,5 +1,8 @@
 package com.biblelib.core.data.repos
 
+import android.content.Context
+import androidx.core.content.edit
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.biblelib.core.database.daos.HistoryDao
@@ -16,7 +19,11 @@ import javax.inject.Singleton
 class TrackingRepo @Inject constructor(
     private val historyDao: HistoryDao,
     private val searchDao: SearchDao,
+    @ApplicationContext context: Context,
 ) {
+    // History is pruned to the newest 200 rows, so lifetime totals are counted separately.
+    private val readCounts = context.getSharedPreferences("read_counts", Context.MODE_PRIVATE)
+
     private val dayFormat = SimpleDateFormat("yyyyMMdd", Locale.US)
 
     suspend fun recordReading(entry: HistoryEntity) = withContext(Dispatchers.IO) {
@@ -32,7 +39,9 @@ class TrackingRepo @Inject constructor(
                 )
             )
         } else {
+            val previous = getReadCount(entry.bibleAbbr)
             historyDao.insert(entry.copy(dayKey = dayKey))
+            readCounts.edit { putInt(entry.bibleAbbr, previous + 1) }
             historyDao.pruneOld()
         }
     }
@@ -40,7 +49,18 @@ class TrackingRepo @Inject constructor(
     suspend fun getReadingHistory(): List<HistoryEntity> =
         withContext(Dispatchers.IO) { historyDao.getRecent() }
 
-    suspend fun clearHistory() = withContext(Dispatchers.IO) { historyDao.deleteAll() }
+    suspend fun clearHistory() = withContext(Dispatchers.IO) {
+        historyDao.deleteAll()
+        readCounts.edit { clear() }
+    }
+
+    /** Chapter reads, counted once per chapter per day. */
+    suspend fun getReadCount(abbr: String): Int = withContext(Dispatchers.IO) {
+        maxOf(readCounts.getInt(abbr, 0), historyDao.countForBible(abbr))
+    }
+
+    suspend fun getLastReadAt(abbr: String): Long? =
+        withContext(Dispatchers.IO) { historyDao.lastReadAt(abbr) }
 
     suspend fun recordSearch(qry: String) = withContext(Dispatchers.IO) {
         searchDao.deleteByQuery(qry)

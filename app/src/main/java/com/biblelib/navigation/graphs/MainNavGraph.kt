@@ -1,5 +1,7 @@
 package com.biblelib.navigation.graphs
 
+import com.biblelib.feature.bibles.view.screens.BibleDashboardScreen
+import com.biblelib.feature.bibles.view.screens.BibleMissingScreen
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
@@ -146,6 +148,20 @@ fun NavGraphBuilder.mainGraph(
             mainViewModel = mainViewModel,
             viewModel = biblesVm,
         )
+    }
+
+    composable(
+        route = Routes.BIBLE_DASHBOARD,
+        arguments = listOf(navArgument("abbr") { type = NavType.StringType }),
+    ) {
+        BibleDashboardScreen(navController = navController, viewModel = hiltViewModel())
+    }
+
+    composable(
+        route = Routes.BIBLE_MISSING,
+        arguments = listOf(navArgument("abbr") { type = NavType.StringType }),
+    ) {
+        BibleMissingScreen(navController = navController, viewModel = hiltViewModel())
     }
 
     composable(Routes.CASTING) {

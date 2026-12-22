@@ -81,6 +81,14 @@ object Routes {
     const val DATA_SETTINGS = "data_settings"
     const val LANGUAGE_SETTINGS = "language_settings"
     const val CASTING = "casting"
+    const val BIBLE_DASHBOARD = "bible_dashboard/{abbr}"
+    const val BIBLE_MISSING = "bible_missing/{abbr}"
+
+    fun bibleDashboard(abbr: String) = "bible_dashboard/${encodePath(abbr)}"
+    fun bibleMissing(abbr: String) = "bible_missing/${encodePath(abbr)}"
+
+    private fun encodePath(value: String) =
+        URLEncoder.encode(value, StandardCharsets.UTF_8.toString()).replace("+", "%20")
 
     fun reader(
         bibleAbbr: String = "",
